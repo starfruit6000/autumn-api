@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	_ "embed"
 	"io"
 	"log"
 	"net/http"
@@ -17,14 +18,15 @@ import (
 	"k8s.io/client-go/rest"
 )
 
-const indexHTML = "<!doctype html><p id=s>...</p><script>fetch('/v1/status').then(r=>r.ok?r.text():Promise.reject()).then(t=>s.textContent=t).catch(()=>s.textContent='error')</script>\n"
+//go:embed index.html
+var indexHTML []byte
 
 func routes(k8s kubernetes.Interface) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
-		_, _ = io.WriteString(w, indexHTML)
+		_, _ = w.Write(indexHTML)
 	})
 	mux.HandleFunc("GET /v1/status", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
