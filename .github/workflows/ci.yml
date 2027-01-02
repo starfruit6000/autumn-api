@@ -45,5 +45,4 @@ jobs:
         run: |
           pack build "ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_REF_NAME}" \
             --builder=gcr.io/buildpacks/builder:google-24 \
-            --platform=linux/amd64 \
             --publish
