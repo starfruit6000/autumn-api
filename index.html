@@ -1,0 +1,5 @@
+<!doctype html>
+<p id="s">...</p>
+<script>
+fetch('/v1/status').then(r => r.ok ? r.text() : Promise.reject()).then(t => s.textContent = t).catch(() => s.textContent = 'error')
+</script>
